@@ -1,8 +1,7 @@
 Type: Package
 Package: CSHShydRology
 Title: Canadian Hydrological Analyses
-Version: 1.5.0
-Date: 2026-04-20
+Version: 1.6
 Authors@R: c(person("Kevin", "Shook", 
               email = "kshook@kshook.ca", 
               role = c("cre", "aut")),
@@ -22,11 +21,15 @@ Authors@R: c(person("Kevin", "Shook",
              person("Jason", "Chiang", 
                 role = c("ctb")),
              person("Joel", "Trubilowicz", 
-                role = c("ctb")),
+                role = c("aut")),
              person("SJ", "Kim", 
                 role = c("ctb")),
              person("Billy", "Browning", 
-               role = c("aut"))
+               role = c("aut")),
+             person("Vincenzo", "Coia", 
+               role = c("aut")),
+             person("Jad", "Saade", 
+               role = c("ctb")) 
              )                
 Author: Kevin Shook [cre, aut],
   Paul Whitfield [aut],
@@ -35,24 +38,26 @@ Author: Kevin Shook [cre, aut],
   Martin Durocher [aut],
   Matthew Lemieux [ctb],
   Jason Chiang [ctb],
-  Joel Trubilowicz [ctb],
+  Joel Trubilowicz [aut],
   SJ Kim [ctb],
-  Billy Browning [aut]
+  Billy Browning [aut],
+  Vincenzo Coia [aut],
+  Jad Saade [ctb]
 Maintainer: Kevin Shook <kshook@kshook.ca>
 Description: A collection of user-submitted functions to aid in the analysis of hydrological data, particularly for users in Canada. The functions focus on the use of Canadian data sets, and are suited to Canadian hydrology, such as the important cold region hydrological processes and will work with Canadian hydrological models. The functions are grouped into several themes, currently including Statistical hydrology, Basic data manipulations, Visualization, and Spatial hydrology. Functions developed by the Floodnet project are also included. CSHShydRology has been developed with the assistance of the Canadian Society for Hydrological Sciences (CSHS) which is an affiliated society of the Canadian Water Resources Association (CWRA). As of version 1.2.6, functions now fail gracefully when attempting to download data from a url which is unavailable.
 License: AGPL-3
 URL: https://github.com/CSHS-hydRology/CSHShydRology
 Depends: R (>= 4.1.0)
-Imports: fields, lubridate, plotrix, timeDate, stringr, ggplot2,
-        ggspatial, stats, dplyr, httr2, terra, tidyterra, tidyhydat,
-        whitebox, datasets, circular, MGBT, outliers, TeachingDemos,
-        Kendall
-Suggests: knitr, testthat, rmarkdown, readr
+Imports: circular, datasets, dplyr, fields, ggplot2, Kendall,
+        lubridate, plotrix, MGBT, outliers, TeachingDemos, timeDate,
+        stats, stringr, scales
+Suggests: ggspatial, httr2, knitr, readr, rlang, rmarkdown, terra,
+        tidyhydat, tidyterra, testthat, vctrs, whitebox
 VignetteBuilder: knitr
 LazyData: true
 Encoding: UTF-8
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-04-20 20:50:09 UTC; kevin
+Packaged: 2026-09-15 13:42:07 UTC; kevin
 Repository: CRAN
-Date/Publication: 2026-04-20 21:50:03 UTC
+Date/Publication: 2026-09-16 07:10:16 UTC

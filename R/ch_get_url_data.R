@@ -11,7 +11,6 @@
 #' messages cause a \code{stop}. If \code{stop_on_error = FALSE}, then the error message
 #' string is returned.
 #' 
-#' @importFrom terra rast
 #' @author Dan Moore Kevin Shook Billy Browning and Joel Trubilowicz
 #' @return Returns a data frame (from a .csv file), a \pkg{terra} \code{SpatRaster} object (from a .tif file), 
 #'or a \pkg{terra} \code{SpatVector} object (from a GeoJSON file).
@@ -44,10 +43,9 @@
 #' ra_fn <- file.path(dir_name, "gs_dem25.tif")
 #' ra_url <- "https://zenodo.org/record/4781469/files/gs_dem25.tif"
 #' ra_data <- ch_get_url_data(ra_url, ra_fn, stop_on_error = FALSE)
-#' terra::plot(ra_data)
 #' 
 #' if (typeof(ra_data) != "character") {
-#'   plot(ra_data)
+#'   terra::plot(ra_data)
 #'} else {
 #'   message(ra_data)}
 #'  
@@ -98,6 +96,7 @@ ch_get_url_data <- function(gd_url, gd_filename, stop_on_error = TRUE) {
   
   # tiff file - returns SpatRaster object
   if (file_ext %in% c("tif", "tiff")) {
+    assert_pkg("terra")
     if (!file.exists(gd_filename)) {
       result <- ch_safe_GET(gd_url, gd_filename)
     }
@@ -115,6 +114,7 @@ ch_get_url_data <- function(gd_url, gd_filename, stop_on_error = TRUE) {
   
   # GeoJSON - returns SpatVector object
   if (file_ext == "GeoJSON") {
+    assert_pkg("terra")
     if (!file.exists(gd_filename)) {
       # check to see if url file exists
        result <- ch_safe_GET(gd_url, gd_filename)
